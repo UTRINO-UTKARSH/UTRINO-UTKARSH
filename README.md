@@ -72,7 +72,7 @@ const utkarsh = {
 <br/>
 
 **Contributions**
-https://hub.xerj.org/contributors/UTRINO-UTKARSH/badge.svg
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/UTRINO-UTKARSH/badge.svg)](https://hub.xerj.org/contributors/UTRINO-UTKARSH)
 <br/>
 
 ## 📌 Project Showcase
