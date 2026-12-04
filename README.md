@@ -1,164 +1,136 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a8a,100:dc2626&height=200&section=header&text=Utkarsh%20Bhaskar&fontSize=45&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Full%20Stack%20Developer%20%7C%20Building%20Blood.net&descAlignY=55&descSize=18" width="100%"/>
-
-<a href="https://github.com/UTRINO-UTKARSH">
-  <img src="https://readme-typing-svg.demolab.com/?lines=Full+Stack+Developer;Founder+%40+Blood.net;CSE+Student+%40+JECRC+University;Turning+ideas+into+shipped+products;&font=Fira+Code&center=true&width=550&height=50&color=DC2626&vCenter=true&size=22"/>
-</a>
-
-<br/>
-
-![Profile views](https://komarev.com/ghpvc/?username=UTRINO-UTKARSH&color=blue&style=flat-square&label=Profile+Views)
-[![GitHub followers](https://img.shields.io/github/followers/UTRINO-UTKARSH?style=flat-square&color=blue&label=Followers)](https://github.com/UTRINO-UTKARSH)
+<img src="assets/terminal-header.svg" width="100%" alt="Utrino retro terminal banner" />
 
 </div>
 
-<br/>
+> `Hey, I'm Utkarsh.`  
+> CSE student, full-stack developer, and builder. I like turning ideas into working products — especially when they solve real-world problems.
 
-## 🩸 Featured Build
+```bash
+$ whoami
+utkarsh@jecrc
 
-> **Blood.net** — an Emergency Healthcare Coordination Platform I'm building for India, launching first in Rajasthan. It connects donors, hospitals, and blood banks in real time to cut response time in medical emergencies. Solo-architected, currently in active development.
-
-<br/>
-
-## 🧠 About Me
-
-```text
-const utkarsh = {
-  role: "Full Stack Developer & Founder",
-  education: "B.Tech CSE, JECRC University, Jaipur",
-  currentFocus: ["React", "Node.js", "System Design", "Blood.net"],
-  philosophy: "Learn by building real things that solve real problems",
-  motto: "Building today, remembered for the work tomorrow"
-};
+$ current_mode
+building · breaking · learning · repeating
 ```
 
-- 🚀 Building **Blood.net**, a real-world emergency healthcare startup — not a tutorial project
-- 🌱 Deep in **React, Tailwind, and full-stack architecture**
-- 🎯 Goal: design, build, and scale production-grade applications
-- ⚡ I learn fastest by shipping — then breaking, then fixing
+---
 
-<br/>
-
-## 🛠️ Tech Stack
-
-**Languages**
-
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=ffdd54)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-
-**Frontend**
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-
-**Backend**
-
-![Node.js](https://img.shields.io/badge/Node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=61DAFB)
-
-**Tools & Platforms**
-
-![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![VSCode](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-
-<br/>
-
-**Contributions**
-[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/UTRINO-UTKARSH/badge.svg)](https://hub.xerj.org/contributors/UTRINO-UTKARSH)
-<br/>
-
-## 📌 Project Showcase
+## `> projects`
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🩸 Blood.net
-Emergency Healthcare Coordination Platform for India — connecting donors, hospitals, and blood banks in real time.
+### 🛡️ SentinalZero
+**Early-warning system for software supply-chain threats.**
 
-`React` `Tailwind CSS` `Node.js` `REST APIs`
+Monitors security signals across the web, investigates affected dependencies, and turns evidence into actionable risk reports.
 
-[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Blood.Net.git)
+`AI agents` `Node.js` `Security research`
+
+[↗ Repository](https://github.com/UTRINO-UTKARSH/SentinalZero)
 
 </td>
 <td width="50%" valign="top">
 
-### 🌦️ Weather App
-API-integrated weather application with live data fetching and clean UI.
+### 🩸 Blood.net
+**Emergency healthcare coordination platform.**
 
-`JavaScript` `Weather API` `HTML/CSS`
+Connecting blood donors, hospitals, and blood banks to help people find support during medical emergencies.
+
+`React` `Node.js` `MongoDB`
+
+[↗ Repository](https://github.com/UTRINO-UTKARSH/Blood.Net)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 🎮 SIH Learning Prototype
-Game-based learning prototype built for Smart India Hackathon.
+### 🏥 Parchi
+**Multimodal clinical intake and early-triage engine.**
 
-`JavaScript` `React` `Game Logic`
+Voice-first patient intake with structured history collection, red-flag triage, and a clinical handoff for doctors.
 
-[🔗 View Repo](https://github.com/UTRINO-UTKARSH/physics-revision-game-prototype.git)
+`React` `Express` `Whisper` `AI`
+
+[↗ Repository](https://github.com/UTRINO-UTKARSH/PARCHI-SIH)
 
 </td>
 <td width="50%" valign="top">
 
-### 🌐 Portfolio Website
-Personal developer portfolio showcasing projects and skills.
+### 📊 UIDAI Data Hackathon
+**Data cleaning, validation, and exploratory analysis.**
 
-`HTML` `CSS`
+Worked with enrolment and demographic datasets to identify patterns and prepare structured insights.
 
-[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Utkarsh-s-portfolio-updated.git)
+`Python` `Pandas` `Data analysis`
+
+[↗ Repository](https://github.com/UTRINO-UTKARSH/UIDAI_DATA_HACKATHON-2026)
 
 </td>
 </tr>
 </table>
 
-> More projects shipping as Blood.net grows 🚀
+---
 
-<br/>
+## `> quest log`
 
-## 🎯 Currently Leveling Up
+| Status | Mission | Notes |
+|:--:|---|---|
+| `ACTIVE` | SentinalZero | Researching testing methods for threat intelligence and agent workflows |
+| `BUILDING` | Blood.net | Developing an emergency healthcare coordination platform |
+| `LEARNING` | System design | Understanding how production systems are designed and scaled |
+| `ONGOING` | DSA | Practising problem-solving and core computer science |
 
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![DSA](https://img.shields.io/badge/DSA-0A0A0A?style=for-the-badge&logo=leetcode&logoColor=white)
-![System Design](https://img.shields.io/badge/System%20Design-4B0082?style=for-the-badge&logo=codesandbox&logoColor=white)
+---
 
-<br/>
+## `> inventory`
 
-## 📊 GitHub Analytics
-![](https://github-readme-stats.shion.dev/api?username=UTRINO-UTKARSH&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=UTRINO-UTKARSH&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=UTRINO-UTKARSH&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+**Languages**
 
+`C` `C++` `JavaScript` `Python`
 
-## 🤝 Let's Connect
+**Frontend**
+
+`React` `Tailwind CSS` `HTML` `CSS` `Vite`
+
+**Backend & data**
+
+`Node.js` `Express.js` `MongoDB` `MySQL` `REST APIs`
+
+**AI / developer tools**
+
+`Ollama` `Groq API` `Whisper` `Git` `GitHub` `Postman`
+
+**Deployment**
+
+`Vercel` `Render` `AWS` `Google Cloud`
+
+---
+
+## `> currently exploring`
+
+- Software testing strategies for AI-assisted systems
+- Application security and software supply-chain risks
+- Multi-agent workflows and reliable AI pipelines
+- Backend architecture and system design
+
+---
+
+## `> connect`
+
+[GitHub](https://github.com/UTRINO-UTKARSH) · [LinkedIn](https://www.linkedin.com/in/utkarsh-bhaskar-a89678371/) · [Email](mailto:utkarshbhasakr10@gmail.com)
+
+```bash
+$ echo "Learning today. Building tomorrow."
+Learning today. Building tomorrow.
+```
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/UTRINO-UTKARSH)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/utkarsh-bhaskar-a89678371/)
-[![Gmail](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:utkarshbhasakr10@gmail.com)
-
-</div>
-
-<br/>
-
-<div align="center">
-
-⭐ **Open to internships, collaborations, and interesting problems**
-
-*Learning today • Building tomorrow*
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:dc2626,100:1e3a8a&height=100&section=footer" width="100%"/>
+<sub>© Utkarsh Bhaskar · built with curiosity and too many terminal tabs</sub>
 
 </div>
