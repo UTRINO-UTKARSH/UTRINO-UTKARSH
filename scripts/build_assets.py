@@ -314,7 +314,7 @@ def build_header():
 def build_blurb():
     lines = [("hey, i'm utkarsh. i go by utrino. cse student at jecrc, jaipur.", TXT),
              ("building blood.net, a real emergency-healthcare platform for india.", TXT),
-             ("5 hackathons played so far, best finish: rank #7 with sentinalzero.", GOLD)]
+             ("5 hackathons so far: rank #2 in round 1 (vision), rank #7 (sentinalzero).", GOLD)]
     defs, body, y = "", [], 22
     for i, (t, col) in enumerate(lines):
         el = f'<text x="8" y="{y}" font-size="14" fill="{col}">{esc(t)}</text>'
@@ -341,6 +341,7 @@ def card(name, title, l1, l2, tags, accent, icon, pal, scale, seed, badge=None):
     gh = len(icon) * scale
     ix, iy = 20 + (84 - gw) // 2, (h - gh) // 2
     tx = 118
+    bw = round(34 + len(badge or "") * 7.4)
     ttl = f'<text x="{tx}" y="36" font-size="18" font-weight="700" fill="{accent}">{esc(title)}</text>'
     c, t, _ = typed("t", ttl, len(title), tx, 36, 18, begin=0.3 + seed * 0.2, per=0.07)
     defs = (c + f'<clipPath id="cc"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="4"/></clipPath>'
@@ -358,11 +359,11 @@ def card(name, title, l1, l2, tags, accent, icon, pal, scale, seed, badge=None):
          f'<text x="{tx}" y="78" font-size="13" fill="{TXT}">{esc(l2)}</text>',
          f'<text x="{tx}" y="100" font-size="12" fill="{DIM}">{esc(tags)}</text>',
          sparkle(w - 34, 24, accent, 3.4, seed * 0.5, 2) if not badge else
-         (f'<g><rect x="{w - 112}" y="12" width="98" height="22" fill="{GOLD}"/>'
-          + px(TROPHY, {"Y": "#7c2d12"}, w - 106, 18, 1.5 if False else 2)
-          + f'<text x="{w - 86}" y="28" font-size="12" font-weight="700" fill="#1c1917">{badge}</text>'
-          + f'<rect x="{w - 112}" y="12" width="14" height="22" fill="#fff" opacity="0">'
-          + f'<animate attributeName="x" values="{w - 112};{w - 30}" dur="2.4s" repeatCount="indefinite"/>'
+         (f'<g><rect x="{w - 14 - bw}" y="12" width="{bw}" height="22" fill="{GOLD}"/>'
+          + px(TROPHY, {"Y": "#7c2d12"}, w - 8 - bw, 18, 2)
+          + f'<text x="{w - bw + 14}" y="28" font-size="12" font-weight="700" fill="#1c1917">{badge}</text>'
+          + f'<rect x="{w - 14 - bw}" y="12" width="14" height="22" fill="#fff" opacity="0">'
+          + f'<animate attributeName="x" values="{w - 14 - bw};{w - 28}" dur="2.4s" repeatCount="indefinite"/>'
           + f'<animate attributeName="opacity" values="0;0.55;0" dur="2.4s" repeatCount="indefinite"/></rect></g>')]
     save(f"card-{name}.svg", svg(w, h, "".join(b), defs))
 
@@ -392,7 +393,7 @@ def build_quests():
 def build_hacks():
     rows = [("sih #1 · physics revision game", "participated", DIM, BLUE),
             ("sih #2 · parchi", "participated", DIM, "#fb7185"),
-            ("24h offline · vision (team build)", "participated", DIM, PURP),
+            ("24h offline · vision (team build)", "round 1 · RANK #2", GOLD, PURP),
             ("uidai data hackathon · online", "participated", DIM, "#2dd4bf"),
             ("24h offline · sentinalzero", "RANK #7", GOLD, GOLD)]
     rh, top = 34, 12
@@ -400,15 +401,15 @@ def build_hacks():
     b = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="4" fill="{CARD}" stroke="{LINE}"/>']
     for i, (t, st, sc, ic) in enumerate(rows):
         y = top + i * rh
-        last = i == len(rows) - 1
+        last = "RANK" in st
         if last:
             b.append(f'<rect x="6" y="{y}" width="{W - 12}" height="{rh - 4}" fill="{GOLD}" opacity="0.1">'
-                     f'<animate attributeName="opacity" values="0.06;0.2;0.06" dur="2.4s" repeatCount="indefinite"/></rect>')
-            b.append(px(TROPHY, {"Y": GOLD}, W - 150, y + 6, 2))
+                     f'<animate attributeName="opacity" values="0.06;0.2;0.06" dur="2.4s" begin="{i * 0.4}s" repeatCount="indefinite"/></rect>')
+            b.append(px(TROPHY, {"Y": GOLD}, round(W - 20 - len(st) * 8.4 - 28), y + 6, 2))
         b.append(f'<text x="18" y="{y + 21}" font-size="15" fill="{ic}" font-weight="700">{i + 1}</text>')
         b.append(f'<text x="44" y="{y + 21}" font-size="15" fill="{TXT}">{esc(t)}</text>')
         b.append(f'<text x="{W - 20}" y="{y + 21}" font-size="14" text-anchor="end" fill="{sc}" font-weight="{700 if last else 400}">{st}</text>')
-    b.append(f'<text x="18" y="{h - 12}" font-size="12" fill="{DIM}">5 hackathons played · best finish: rank #7</text>')
+    b.append(f'<text x="18" y="{h - 12}" font-size="12" fill="{DIM}">5 hackathons played · vision round 1: rank #2 · sentinalzero: rank #7</text>')
     b.append(blink(W - 30, h - 24, 10, 14, GOLD))
     save("hacks.svg", svg(W, h, "".join(b)))
 
@@ -533,7 +534,7 @@ if __name__ == "__main__":
     card("sentinalzero", "SentinalZero", "multi-agent early warning for", "fintech + crypto vulnerabilities", "agents, web data, hackathon", BLUE, EYE, EYE_P, 5, 1, badge="RANK #7")
     card("physics", "Physics Game", "boring stem revision turned", "into an actual game", "js, css, sih prototype", GREEN, PAD, PAD_P, 5, 2)
     card("snake", "Snake in C++", "classic snake game built to", "finally understand vectors", "c++, oop", PURP, SNAKE, SNAKE_P, 5, 3)
-    card("vision", "Vision", "ai agents take an app idea from", "discovery to deployment (team)", "ts, ai agents, 24h hackathon", "#c084fc", BOT, BOT_P, 5, 4)
+    card("vision", "Vision", "ai agents take an app idea from", "discovery to deployment (team)", "ts, ai agents, 24h hackathon", "#c084fc", BOT, BOT_P, 5, 4, badge="ROUND 1 · RANK #2")
     card("parchi", "Parchi", "voice-first clinical intake and", "triage for busy OPDs (sih)", "js, node, healthcare", "#fb7185", CROSS, CROSS_P, 5, 5)
     build_hacks()
     build_quests()
