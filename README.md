@@ -1,46 +1,99 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a8a,100:dc2626&height=200&section=header&text=Utkarsh%20Bhaskar&fontSize=45&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Full%20Stack%20Developer%20%7C%20Building%20Blood.net&descAlignY=55&descSize=18" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1d3a,50:1e3a8a,100:dc2626&height=230&section=header&text=Utkarsh%20Bhaskar&fontSize=52&fontColor=fde68a&animation=twinkling&fontAlignY=38&desc=%E2%98%A0%20The%20Future%20Pirate%20King%20of%20Code%20%E2%98%A0&descAlignY=60&descSize=20" width="100%"/>
 
 <a href="https://github.com/UTRINO-UTKARSH">
-  <img src="https://readme-typing-svg.demolab.com/?lines=Full+Stack+Developer;Founder+%40+Blood.net;CSE+Student+%40+JECRC+University;Turning+ideas+into+shipped+products;&font=Fira+Code&center=true&width=550&height=50&color=DC2626&vCenter=true&size=22"/>
+  <img src="https://readme-typing-svg.demolab.com/?lines=I+am+going+to+be+the+King+of+the+Developers!;Captain+of+the+Blood.net+crew;Sailing+the+Grand+Line+of+Full+Stack;CSE+Student+%40+JECRC+University%2C+Jaipur;Open+to+internships+%26+crew+mates+%E2%9A%93&font=Fira+Code&center=true&width=640&height=50&color=FDE68A&vCenter=true&size=22&pause=1000"/>
 </a>
 
-<br/>
+<br/><br/>
 
-![Profile views](https://komarev.com/ghpvc/?username=UTRINO-UTKARSH&color=blue&style=flat-square&label=Profile+Views)
-[![GitHub followers](https://img.shields.io/github/followers/UTRINO-UTKARSH?style=flat-square&color=blue&label=Followers)](https://github.com/UTRINO-UTKARSH)
+```text
+                         _____
+                      .-'     '-.
+                     /  _     _  \
+                    |  (o)   (o)  |
+                    |      ^      |
+                     \   \___/   /
+                      '-._____.-'
+              ______   |  |||  |   ______
+             /      '-.|  |||  |.-'      \
+            /   ___    '-._____.-'   ___   \
+           /___/   '-.__  \   /  __.-'   \___\
+                       '-.'\_/'.-'
+                  ~ ~ ~  \/ \/ \/  ~ ~ ~
+         ~  ~  ~   THE  GRAND  LINE  AWAITS   ~  ~  ~
+```
+
+![Profile views](https://komarev.com/ghpvc/?username=UTRINO-UTKARSH&color=dc2626&style=for-the-badge&label=CREW+SPOTTED)
+[![Followers](https://img.shields.io/github/followers/UTRINO-UTKARSH?style=for-the-badge&color=1e3a8a&label=NAKAMA&logo=github)](https://github.com/UTRINO-UTKARSH)
 
 </div>
 
 <br/>
 
-## 🩸 Featured Build
+## 📜 WANTED: DEAD OR ALIVE (preferably hired)
 
-> **Blood.net** — an Emergency Healthcare Coordination Platform I'm building for India, launching first in Rajasthan. It connects donors, hospitals, and blood banks in real time to cut response time in medical emergencies. Solo-architected, currently in active development.
+```text
+ ╔════════════════════════════════════════════════╗
+ ║                   W A N T E D                  ║
+ ║ ────────────────────────────────────────────── ║
+ ║        .-""""-.                                ║
+ ║       /  _  _  \      NAME   : Utkarsh Bhaskar ║
+ ║      |  (o)(o)  |     ALIAS  : "UTRINO"        ║
+ ║      |    <>    |     CREW   : Blood.net Pirates║
+ ║       \  \__/  /      SHIP   : Jaipur, India   ║
+ ║    ~~~~'-.____.-'~~~~ CRIME  : Shipping at 3 AM║
+ ║                       DREAM  : King of Devs    ║
+ ║ ────────────────────────────────────────────── ║
+ ║          B O U N T Y :  ∞  commits             ║
+ ╚════════════════════════════════════════════════╝
+```
 
 <br/>
 
-## 🧠 About Me
+## 🧭 My Dream (a.k.a. the One Piece)
 
-```text
+> *"When do you think people die? When they are shot? No. When they are forgotten."*
+> I want my work to be remembered, so I build things that matter.
+
+**Blood.net** is my flagship ship: an Emergency Healthcare Coordination Platform for India, launching first in **Rajasthan**. It connects donors, hospitals, and blood banks in real time to cut response time in medical emergencies. It is solo-architected and in active development.
+
+[⚓ Board the ship → Blood.Net](https://github.com/UTRINO-UTKARSH/Blood.Net)
+
+<br/>
+
+## 🍎 My Devil Fruit
+
+```js
 const utkarsh = {
-  role: "Full Stack Developer & Founder",
-  education: "B.Tech CSE, JECRC University, Jaipur",
-  currentFocus: ["React", "Node.js", "System Design", "Blood.net"],
-  philosophy: "Learn by building real things that solve real problems",
-  motto: "Building today, remembered for the work tomorrow"
+  title:       "Future Pirate King of Code",
+  crew:        "Blood.net Pirates (Captain)",
+  homeIsland:  "Jaipur, Rajasthan 🏜️",
+  academy:     "B.Tech CSE, JECRC University",
+  devilFruit:  "Hack-Hack no Mi (eats bugs, grows stronger)",
+  haki:        { observation: "System Design", armament: "Clean Code", conqueror: "Shipping" },
+  setSail:     ["React", "Node.js", "System Design", "Blood.net"],
+  philosophy:  "Learn by building real things that solve real problems"
 };
 ```
 
-- 🚀 Building **Blood.net**, a real-world emergency healthcare startup — not a tutorial project
-- 🌱 Deep in **React, Tailwind, and full-stack architecture**
-- 🎯 Goal: design, build, and scale production-grade applications
-- ⚡ I learn fastest by shipping — then breaking, then fixing
+<br/>
+
+## ⚔️ Crew Roles
+
+| Role | Crewmate | Why I fit |
+|:--|:--|:--|
+| 🏴‍☠️ Captain | **Utkarsh** | Decides where the ship sails |
+| 🗡️ Swordsman | `C` · `C++` | Sharp, close to the metal (like Zoro's three swords) |
+| 🍊 Navigator | `JavaScript` · `React` | Charts the course through the UI |
+| 🍳 Cook | `Node.js` · `Express` | Cooks up the backend |
+| 🔧 Shipwright | `Git` · `Vite` · `Postman` | Keeps the ship afloat |
+| 🧠 Scholar | `Python` · `DSA` | Reads the Poneglyphs (docs) |
 
 <br/>
 
-## 🛠️ Tech Stack
+## 🛠️ Arsenal
 
 **Languages**
 
@@ -71,94 +124,120 @@ const utkarsh = {
 
 <br/>
 
-**Contributions**
-[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/UTRINO-UTKARSH/badge.svg)](https://hub.xerj.org/contributors/UTRINO-UTKARSH)
-<br/>
-
-## 📌 Project Showcase
+## 🗺️ Voyages (Projects)
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🩸 Blood.net
-Emergency Healthcare Coordination Platform for India — connecting donors, hospitals, and blood banks in real time.
+### 🩸 Blood.net: *the Thousand Sunny*
+Emergency healthcare coordination platform for India, connecting donors, hospitals, and blood banks in real time.
 
 `React` `Tailwind CSS` `Node.js` `REST APIs`
 
-[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Blood.Net.git)
+[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Blood.Net)
 
 </td>
 <td width="50%" valign="top">
 
-### 🌦️ Weather App
-API-integrated weather application with live data fetching and clean UI.
+### 🛡️ SentinalZero: *the Marine Lookout*
+Multi-agent early-warning system that spots vulnerabilities in fintech and crypto apps from live web data. Built for a hackathon with Scout, Analyst, Risk, Verifier and Responder agents.
 
-`JavaScript` `Weather API` `HTML/CSS`
+`Multi-agent` `Web data` `Security`
+
+[🔗 View Repo](https://github.com/UTRINO-UTKARSH/SentinalZero)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 🎮 SIH Learning Prototype
-Game-based learning prototype built for Smart India Hackathon.
+### 🎮 Physics Revision Game: *Arlong Park Training*
+Game-based learning prototype from Smart India Hackathon that turns boring STEM revision into play.
 
-`JavaScript` `React` `Game Logic`
+`JavaScript` `CSS` `Game Logic`
 
-[🔗 View Repo](https://github.com/UTRINO-UTKARSH/physics-revision-game-prototype.git)
+[🔗 View Repo](https://github.com/UTRINO-UTKARSH/physics-revision-game-prototype)
 
 </td>
 <td width="50%" valign="top">
 
-### 🌐 Portfolio Website
-Personal developer portfolio showcasing projects and skills.
+### 🐍 Snake Game in C++: *Sea King Hunt*
+A classic snake game, built to learn C++ vectors.
+
+`C++` `Vectors` `OOP`
+
+[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Basic-C-Snake-Game)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🩺 Blood Donor Database: *Logbook of the East Blue*
+My Class 12 CS project (Python + MySQL CRUD) and the seed that grew into Blood.net.
+
+`Python` `MySQL`
+
+[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Blood-donor-database-python)
+
+</td>
+<td width="50%" valign="top">
+
+### 🌐 Portfolio: *the Going Merry*
+My personal developer portfolio.
 
 `HTML` `CSS`
 
-[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Utkarsh-s-portfolio-updated.git)
+[🔗 View Repo](https://github.com/UTRINO-UTKARSH/Utkarsh-portfolio)
 
 </td>
 </tr>
 </table>
 
-> More projects shipping as Blood.net grows 🚀
+<br/>
+
+## 🧭 Log Pose (Currently Heading To)
+
+```text
+ East Blue    ▕██████████████████▏ HTML · CSS · JavaScript        [CLEARED]
+ Alabasta     ▕██████████████░░░░▏ React · Node.js · Express      [IN PROGRESS]
+ Skypiea      ▕█████████░░░░░░░░░▏ C++ · DSA                       [TRAINING]
+ Water 7      ▕██████░░░░░░░░░░░░▏ System Design                   [TRAINING]
+ Wano         ▕███░░░░░░░░░░░░░░░▏ Multi-agent AI · Security       [EXPLORING]
+ Laugh Tale   ▕░░░░░░░░░░░░░░░░░░▏ ???                             [THE ONE PIECE]
+```
 
 <br/>
 
-## 🎯 Currently Leveling Up
-
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![DSA](https://img.shields.io/badge/DSA-0A0A0A?style=for-the-badge&logo=leetcode&logoColor=white)
-![System Design](https://img.shields.io/badge/System%20Design-4B0082?style=for-the-badge&logo=codesandbox&logoColor=white)
-
-<br/>
-
-## 📊 GitHub Analytics
-![](https://github-readme-stats.shion.dev/api?username=UTRINO-UTKARSH&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=UTRINO-UTKARSH&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=UTRINO-UTKARSH&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
-
-
-## 🤝 Let's Connect
+## 📊 Bounty Board
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/UTRINO-UTKARSH)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/utkarsh-bhaskar-a89678371/)
-[![Gmail](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:utkarshbhasakr10@gmail.com)
+![GitHub Stats](https://github-readme-stats.shion.dev/api?username=UTRINO-UTKARSH&theme=dark&hide_border=true&title_color=fde68a&icon_color=dc2626&text_color=ffffff&bg_color=0b1d3a&count_private=false)
+![Top Languages](https://github-readme-stats.shion.dev/api/top-langs/?username=UTRINO-UTKARSH&theme=dark&hide_border=true&title_color=fde68a&text_color=ffffff&bg_color=0b1d3a&layout=compact)
 
 </div>
 
 <br/>
 
+## 🍖 Join My Crew (Let's Connect)
+
 <div align="center">
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/UTRINO-UTKARSH)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/utkarsh-bhaskar-a89678371/)
+[![Gmail](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:utkarshbhaskar10@gmail.com)
 
 ⭐ **Open to internships, collaborations, and interesting problems**
 
-*Learning today • Building tomorrow*
+```text
+      "I don't want to conquer anything.
+       I just think the guy with the most freedom
+       in this whole ocean... is the Pirate King!"
+                                   Monkey D. Luffy
+```
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:dc2626,100:1e3a8a&height=100&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:dc2626,50:1e3a8a,100:0b1d3a&height=120&section=footer&animation=twinkling" width="100%"/>
 
 </div>
