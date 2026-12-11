@@ -229,10 +229,163 @@ def ptyped(uid, text, x, y, sz, color, begin, per=0.05, keep_cursor=False, cur_c
     return clip, f'<g clip-path="url(#{uid})">{ptext(text, x, y, sz, "#ffffff" if color is None else color)}</g>', cur
 
 
+
+# ----------------------------------------------------------------- luffy jolly roger (procedural pixel art)
+GW, GH = 40, 34
+CREAM, CREAM_S = "#f4efe2", "#cdc3a8"
+BONE, BONE_S = "#efe6d0", "#c4b794"
+HATY, HATY_S, HATH = "#f5b82e", "#c98a14", "#fcd868"
+RBAND, RBAND_S = "#c0262d", "#85191f"
+DARK, OUTLINE, SCAR = "#14100f", "#1a1210", "#ff4d4d"
+SHADE = {CREAM: CREAM_S, BONE: BONE_S, HATY: HATY_S, HATH: HATY, RBAND: RBAND_S}
+
+
+def _put(c, x, y, col):
+    if 0 <= x < GW and 0 <= y < GH:
+        c[(x, y)] = col
+
+
+def _ell(c, cx, cy, rx, ry, col, ymin=-99, ymax=99):
+    for y in range(GH):
+        for x in range(GW):
+            if ymin <= y <= ymax and ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
+                _put(c, x, y, col)
+
+
+def _line(c, x1, y1, x2, y2, w, col):
+    n = int(max(abs(x2 - x1), abs(y2 - y1)) * 3) + 1
+    for i in range(n + 1):
+        t = i / n
+        x, y = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+        for dx in range(w):
+            for dy in range(w):
+                _put(c, int(round(x - (w - 1) / 2)) + dx, int(round(y - (w - 1) / 2)) + dy, col)
+
+
+def _poly(c, pts, col):
+    for y in range(GH):
+        for x in range(GW):
+            inside, j = False, len(pts) - 1
+            for i in range(len(pts)):
+                xi, yi, xj, yj = pts[i][0], pts[i][1], pts[j][0], pts[j][1]
+                if (yi > y + 0.5) != (yj > y + 0.5) and x + 0.5 < (xj - xi) * (y + 0.5 - yi) / (yj - yi) + xi:
+                    inside = not inside
+                j = i
+            if inside:
+                _put(c, x, y, col)
+
+
+def _finish(c, outline=True):
+    """Add bottom/right shading and a 1px dark outline, return {(x,y): color}."""
+    out = dict(c)
+    for (x, y), col in c.items():
+        if col in SHADE and ((x + 1, y) not in c or (x, y + 1) not in c):
+            out[(x, y)] = SHADE[col]
+    if outline:
+        for (x, y) in list(c):
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (x + dx, y + dy)
+                if q not in c and 0 <= q[0] < GW and 0 <= q[1] < GH:
+                    out[q] = OUTLINE
+    return out
+
+
+def _render(cells, ox, oy, sz):
+    rows = {}
+    for (x, y), col in cells.items():
+        rows.setdefault(y, {})[x] = col
+    out = []
+    for y in sorted(rows):
+        xs = sorted(rows[y])
+        i = 0
+        while i < len(xs):
+            j = i
+            while j + 1 < len(xs) and xs[j + 1] == xs[j] + 1 and rows[y][xs[j + 1]] == rows[y][xs[i]]:
+                j += 1
+            out.append(f'<rect x="{ox + xs[i] * sz}" y="{oy + y * sz}" width="{(j - i + 1) * sz}" height="{sz}" fill="{rows[y][xs[i]]}"/>')
+            i = j + 1
+    return "".join(out)
+
+
+def luffy_layers():
+    base = {}
+    # crossed bones (thick line + two knobs at each end)
+    import math
+    for (a, b2) in (((3.5, 3.5), (36.5, 31)), ((36.5, 3.5), (3.5, 31))):
+        _line(base, round(a[0]), round(a[1]), round(b2[0]), round(b2[1]), 3, BONE)
+        dx, dy = b2[0] - a[0], b2[1] - a[1]
+        L = math.hypot(dx, dy)
+        nx, ny = -dy / L, dx / L
+        for (ex, ey) in (a, b2):
+            for sgn in (-1, 1):
+                _ell(base, ex + nx * 1.9 * sgn, ey + ny * 1.9 * sgn, 2.1, 2.1, BONE)
+    # skull + jaw
+    _ell(base, 20, 19, 9.5, 7.8, CREAM)
+    _ell(base, 20, 26, 5.8, 4.2, CREAM)
+    # eye sockets, nose, teeth
+    _ell(base, 16, 20, 3.2, 3.5, DARK)
+    _ell(base, 24.5, 20, 2.4, 3.2, DARK)
+    _poly(base, [(20, 23), (18.6, 25.5), (21.4, 25.5)], DARK)
+    for y in (28, 29, 30):
+        for x in (18, 20, 22):
+            _put(base, x, y, DARK)
+    # scarf wrapped under the chin
+    _line(base, 29, 23, 13, 29, 3, RBAND)
+    base = _finish(base)
+    # scar line over the right eye (static part)
+    for y in range(16, 26):
+        base[(24, y)] = SCAR
+    hat = {}
+    _ell(hat, 20, 12, 15.5, 3.2, HATY)
+    _ell(hat, 20, 7, 8.8, 6.8, HATY, ymax=11)
+    for y in (9, 10, 11):
+        for x in range(GW):
+            if ((x - 20) / 8.8) ** 2 + ((y - 7) / 6.8) ** 2 <= 1:
+                _put(hat, x, y, RBAND)
+    _ell(hat, 16.5, 3.6, 3, 1.3, HATH)
+    for (x, y) in [(4, 13), (3, 14), (5, 15), (6, 14), (4, 16), (35, 13), (36, 14), (34, 15), (37, 15), (35, 16)]:
+        _put(hat, x, y, HATY)
+    hat = _finish(hat)
+    for (x, y) in [(15, 2), (16, 3), (16, 4), (17, 5), (17, 6)]:
+        hat[(x, y)] = HATY_S if False else "#7c4a0a"
+    tails = {}
+    _poly(tails, [(29, 21), (35, 17), (39, 15.5), (37, 18.5), (34, 21), (38, 22.5), (30, 25)], RBAND)
+    _poly(tails, [(29, 25), (36, 25), (38.5, 27.5), (33, 28), (29, 28)], RBAND)
+    tails = _finish(tails)
+    return base, hat, tails
+
+
+def luffy_flag(gx, gy, sz=3):
+    base, hat, tails = luffy_layers()
+    cx, cy = GW * sz / 2, GH * sz / 2
+    glint = (f'<g shape-rendering="crispEdges">'
+             f'<rect x="{21 * sz}" y="{20 * sz}" width="{7 * sz}" height="{sz}" fill="#fff"/>'
+             f'<rect x="{24 * sz}" y="{17 * sz}" width="{sz}" height="{7 * sz}" fill="#fff"/>'
+             f'<rect x="{23 * sz}" y="{19 * sz}" width="{3 * sz}" height="{3 * sz}" fill="{SCAR}"/>'
+             f'<animate attributeName="opacity" values="0.15;1;0.15;0.15" keyTimes="0;0.15;0.3;1" dur="3.2s" repeatCount="indefinite"/></g>')
+    return (
+        f'<g transform="translate({gx},{gy})" opacity="0">'
+        f'<animate attributeName="opacity" values="0;1" dur="0.01s" begin="0.8s" fill="freeze"/>'
+        f'<animateTransform attributeName="transform" type="translate" additive="sum" values="0 -40;0 6;0 0" keyTimes="0;0.7;1" dur="0.7s" begin="0.8s" fill="freeze"/>'
+        f'<g>'
+        f'<ellipse cx="{cx}" cy="{cy}" rx="66" ry="58" fill="url(#glow)" shape-rendering="auto">'
+        f'<animate attributeName="opacity" values="0.25;0.8;0.25" dur="3.6s" repeatCount="indefinite"/></ellipse>'
+        f'<rect x="{cx - 1}" y="-14" width="3" height="{GH * sz + 70}" fill="#475569" opacity="0.8"/>'
+        f'{_render(base, 0, 0, sz)}'
+        f'<g>{_render(tails, 0, 0, sz)}'
+        f'<animateTransform attributeName="transform" type="rotate" values="-5 {29 * sz} {22 * sz};6 {29 * sz} {22 * sz};-5 {29 * sz} {22 * sz}" dur="1.7s" repeatCount="indefinite"/></g>'
+        f'{glint}'
+        f'<g>{_render(hat, 0, 0, sz)}'
+        f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.4s" repeatCount="indefinite"/></g>'
+        f'<animateTransform attributeName="transform" type="rotate" values="-3 {cx} 20;3 {cx} 20;-3 {cx} 20" dur="4s" repeatCount="indefinite"/>'
+        f'</g></g>')
+
 # ----------------------------------------------------------------- header
 def build_header():
     h = 270
-    defs = '<clipPath id="card"><rect x="1" y="1" width="828" height="268" rx="6"/></clipPath>'
+    defs = ('<clipPath id="card"><rect x="1" y="1" width="828" height="268" rx="6"/></clipPath>'
+            '<radialGradient id="glow"><stop offset="0" stop-color="#fbbf24" stop-opacity="0.35"/>'
+            '<stop offset="0.6" stop-color="#ef4444" stop-opacity="0.12"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient>')
     b = [f'<rect width="{W}" height="{h}" rx="6" fill="{CARD}"/>']
     b.append('<g clip-path="url(#card)">')
     import random
@@ -261,13 +414,9 @@ def build_header():
     b += [t1, tq1, tq2, tq3]
     b.append(f'<g><animate attributeName="opacity" values="1;0" dur="0.01s" begin="3s" fill="freeze"/>{k1}</g>')
     b += [kq1, kq2, kq3]
-    # skull flag
-    flag = (f'<line x1="740" y1="50" x2="740" y2="180" stroke="#475569" stroke-width="4"/>'
-            f'<line x1="705" y1="130" x2="775" y2="80" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" shape-rendering="auto"/>'
-            f'<line x1="705" y1="80" x2="775" y2="130" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" shape-rendering="auto"/>'
-            + px(SKULL, SKULL_P, 704, 72, 6))
-    b.append(f'<g>{flag}<animateTransform attributeName="transform" type="rotate" values="-4 740 105;4 740 105;-4 740 105" dur="3.2s" repeatCount="indefinite"/></g>')
-    b.append(f'<text x="740" y="206" font-size="12" fill="{DIM}" text-anchor="middle">grand line · full stack</text>')
+    # luffy jolly roger
+    b.append(luffy_flag(685, 46))
+    b.append(f'<text x="745" y="206" font-size="12" fill="{DIM}" text-anchor="middle">grand line · full stack</text>')
     for (sx, sy, col, d, dl) in [(205, 52, GOLD, 3, 0), (640, 60, "#e2e8f0", 3.4, 1), (180, 160, RED, 2.8, 0.7),
                                  (660, 170, GOLD, 3.6, 1.4), (30, 60, BLUE, 3, 2), (790, 40, GOLD, 3.2, 0.3)]:
         b.append(sparkle(sx, sy, col, d, dl))
@@ -282,7 +431,7 @@ def build_header():
     b.append(brackets(8, 8, W - 16, h - 16, GOLD, 12))
     b.append(f'<text x="24" y="30" font-size="11" fill="{DIM}">one-piece / README.md</text>')
     b.append(f'<text x="{W - 24}" y="30" font-size="11" fill="{GOLD}" text-anchor="end">bounty: ∞ commits</text>')
-    save("header-v2.svg", svg(W, h, "".join(b), defs))
+    save("header-v3.svg", svg(W, h, "".join(b), defs))
 
 
 # ----------------------------------------------------------------- blurb + headings
