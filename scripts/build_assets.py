@@ -151,6 +151,11 @@ CHART = ["................", "..........CC....", "..........CC....", "....CC....
          "..CCCC....CCCC..", "..CCCC.CC.CCCC..", "..CCCC.CC.CCCC..", "..CCCC.CC.CCCC..", "WWWWWWWWWWWWWWWW"]
 CHART_P = {"C": "#2dd4bf", "W": "#475569"}
 
+CROSS = ["....RRRRRRRR....", "....RRWWWWRR....", "....RRWWWWRR....", "RRRRRRWWWWRRRRRR", "RRWWWWWWWWWWWWRR",
+         "RRWWWWWWWWWWWWRR", "RRRRRRWWWWRRRRRR", "....RRWWWWRR....", "....RRWWWWRR....", "....RRRRRRRR...."]
+CROSS_P = {"R": "#fb7185", "W": "#fff1f2"}
+TROPHY = ["YYYYYYYY", "YYYYYYYY", ".YYYYYY.", "..YYYY..", "...YY...", "...YY...", "..YYYY..", "..YYYY.."]
+
 MON = ["YYYYYYYYYYYYYYYY", "YKKKKKKKKKKKKKKY", "YKCCCCKKKKKKKKKY", "YKKKKKKKKKKKKKKY", "YKCCCCCCCKKKKKKY",
        "YKKKKKKKKKKKKKKY", "YKCCCCKKKKKKKKKY", "YKKKKKKKKKKKKKKY", "YYYYYYYYYYYYYYYY", "......YYYY......",
        "....YYYYYYYY...."]
@@ -237,7 +242,7 @@ def build_header():
 def build_blurb():
     lines = [("hey, i'm utkarsh. i go by utrino. cse student at jecrc, jaipur.", TXT),
              ("building blood.net, a real emergency-healthcare platform for india.", TXT),
-             ("learning in public, shipping small, breaking things, fixing them.", DIM)]
+             ("5 hackathons played so far, best finish: rank #7 with sentinalzero.", GOLD)]
     defs, body, y = "", [], 22
     for i, (t, col) in enumerate(lines):
         el = f'<text x="8" y="{y}" font-size="14" fill="{col}">{esc(t)}</text>'
@@ -258,7 +263,7 @@ def heading(name, label):
 
 
 # ----------------------------------------------------------------- project cards
-def card(name, title, l1, l2, tags, accent, icon, pal, scale, seed):
+def card(name, title, l1, l2, tags, accent, icon, pal, scale, seed, badge=None):
     w, h = 410, 116
     gw = len(icon[0]) * scale
     gh = len(icon) * scale
@@ -280,13 +285,19 @@ def card(name, title, l1, l2, tags, accent, icon, pal, scale, seed):
          f'<text x="{tx}" y="60" font-size="13" fill="{TXT}">{esc(l1)}</text>',
          f'<text x="{tx}" y="78" font-size="13" fill="{TXT}">{esc(l2)}</text>',
          f'<text x="{tx}" y="100" font-size="12" fill="{DIM}">{esc(tags)}</text>',
-         sparkle(w - 34, 24, accent, 3.4, seed * 0.5, 2)]
+         sparkle(w - 34, 24, accent, 3.4, seed * 0.5, 2) if not badge else
+         (f'<g><rect x="{w - 112}" y="12" width="98" height="22" fill="{GOLD}"/>'
+          + px(TROPHY, {"Y": "#7c2d12"}, w - 106, 18, 1.5 if False else 2)
+          + f'<text x="{w - 86}" y="28" font-size="12" font-weight="700" fill="#1c1917">{badge}</text>'
+          + f'<rect x="{w - 112}" y="12" width="14" height="22" fill="#fff" opacity="0">'
+          + f'<animate attributeName="x" values="{w - 112};{w - 30}" dur="2.4s" repeatCount="indefinite"/>'
+          + f'<animate attributeName="opacity" values="0;0.55;0" dur="2.4s" repeatCount="indefinite"/></rect></g>')]
     save(f"card-{name}.svg", svg(w, h, "".join(b), defs))
 
 
 # ----------------------------------------------------------------- quest log
 def build_quests():
-    rows = [("blood.net launch · rajasthan", "sailing", RED), ("sentinalzero hackathon build", "building", BLUE),
+    rows = [("blood.net launch · rajasthan", "sailing", RED), ("grow sentinalzero past the hackathon", "next", BLUE),
             ("dsa + problem solving", "training", GREEN), ("system design", "on the side", PURP),
             ("open-source contributions", "ongoing", GOLD)]
     rh, top = 34, 12
@@ -303,6 +314,31 @@ def build_quests():
         b.append(f'<text x="44" y="{y + 21}" font-size="15" fill="{TXT}"><tspan fill="{col}" font-weight="700">!</tspan> {esc(t)}</text>')
         b.append(f'<text x="{W - 20}" y="{y + 21}" font-size="14" text-anchor="end" fill="{col}">{st}</text>')
     save("quests.svg", svg(W, h, "".join(b)))
+
+
+# ----------------------------------------------------------------- hackathon log
+def build_hacks():
+    rows = [("sih #1 · physics revision game", "participated", DIM, BLUE),
+            ("sih #2 · parchi", "participated", DIM, "#fb7185"),
+            ("24h offline · vision (team build)", "participated", DIM, PURP),
+            ("uidai data hackathon · online", "participated", DIM, "#2dd4bf"),
+            ("24h offline · sentinalzero", "RANK #7", GOLD, GOLD)]
+    rh, top = 34, 12
+    h = top * 2 + rh * len(rows) + 22
+    b = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="4" fill="{CARD}" stroke="{LINE}"/>']
+    for i, (t, st, sc, ic) in enumerate(rows):
+        y = top + i * rh
+        last = i == len(rows) - 1
+        if last:
+            b.append(f'<rect x="6" y="{y}" width="{W - 12}" height="{rh - 4}" fill="{GOLD}" opacity="0.1">'
+                     f'<animate attributeName="opacity" values="0.06;0.2;0.06" dur="2.4s" repeatCount="indefinite"/></rect>')
+            b.append(px(TROPHY, {"Y": GOLD}, W - 150, y + 6, 2))
+        b.append(f'<text x="18" y="{y + 21}" font-size="15" fill="{ic}" font-weight="700">{i + 1}</text>')
+        b.append(f'<text x="44" y="{y + 21}" font-size="15" fill="{TXT}">{esc(t)}</text>')
+        b.append(f'<text x="{W - 20}" y="{y + 21}" font-size="14" text-anchor="end" fill="{sc}" font-weight="{700 if last else 400}">{st}</text>')
+    b.append(f'<text x="18" y="{h - 12}" font-size="12" fill="{DIM}">5 hackathons played · best finish: rank #7</text>')
+    b.append(blink(W - 30, h - 24, 10, 14, GOLD))
+    save("hacks.svg", svg(W, h, "".join(b)))
 
 
 # ----------------------------------------------------------------- inventory
@@ -418,15 +454,16 @@ def build_sea():
 if __name__ == "__main__":
     build_header()
     build_blurb()
-    for n, l in [("projects", "projects"), ("quests", "quest log"), ("inventory", "inventory"),
+    for n, l in [("projects", "projects"), ("hacks", "hackathon log"), ("quests", "quest log"), ("inventory", "inventory"),
                  ("contribs", "contributions"), ("findme", "find me")]:
         heading(n, l)
     card("bloodnet", "Blood.net", "emergency healthcare network:", "donors, hospitals, blood banks", "react, tailwind, node", RED, DROP, DROP_P, 6, 0)
-    card("sentinalzero", "SentinalZero", "multi-agent early warning for", "fintech + crypto vulnerabilities", "agents, web data, hackathon", BLUE, EYE, EYE_P, 5, 1)
+    card("sentinalzero", "SentinalZero", "multi-agent early warning for", "fintech + crypto vulnerabilities", "agents, web data, hackathon", BLUE, EYE, EYE_P, 5, 1, badge="RANK #7")
     card("physics", "Physics Game", "boring stem revision turned", "into an actual game", "js, css, sih prototype", GREEN, PAD, PAD_P, 5, 2)
     card("snake", "Snake in C++", "classic snake game built to", "finally understand vectors", "c++, oop", PURP, SNAKE, SNAKE_P, 5, 3)
     card("uidai", "UIDAI Data Hack", "aadhaar enrolment trends by", "age, district and state", "python, data analysis, hackathon", "#2dd4bf", CHART, CHART_P, 5, 4)
-    card("portfolio", "Portfolio", "my developer site, the", "going merry of my projects", "html, css", GOLD, MON, MON_P, 5, 5)
+    card("parchi", "Parchi", "voice-first clinical intake and", "triage for busy OPDs (sih)", "js, node, healthcare", "#fb7185", CROSS, CROSS_P, 5, 5)
+    build_hacks()
     build_quests()
     build_inventory()
     build_contribs()
