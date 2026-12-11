@@ -214,11 +214,11 @@ def build_header():
     # typed lines
     l1 = f'<text x="{x0}" y="152" font-size="20" font-weight="700" fill="{TXT}">Utkarsh Bhaskar</text>'
     c1, t1, k1 = typed("t1", l1, 15, x0, 152, 20, begin=1.6)
-    q = "“I'm gonna be Pirate King! I won't lose to you!”"
+    q = "“As long as I'm alive, I have infinite chances!”"
     l2 = f'<text x="{x0}" y="182" font-size="15" font-style="italic" fill="{GOLD}">{esc(q)}</text>'
     c2, t2, k2 = typed("t2", l2, len(q), x0, 182, 15, begin=3.0, per=0.04)
-    l3 = f'<text x="{x0}" y="204" font-size="12" fill="{DIM}">- monkey d. luffy, to kaido</text>'
-    c3, t3, k3 = typed("t3", l3, 26, x0, 204, 12, begin=5.2, per=0.03)
+    l3 = f'<text x="{x0}" y="204" font-size="12" fill="{DIM}">- monkey d. luffy</text>'
+    c3, t3, k3 = typed("t3", l3, 18, x0, 204, 12, begin=5.2, per=0.03)
     defs += c1 + c2 + c3
     b += [t1, t2, t3]
     b.append(f'<g><animate attributeName="opacity" values="1;0" dur="0.01s" begin="3s" fill="freeze"/>{k1}</g>')
@@ -245,7 +245,7 @@ def build_header():
     b.append(brackets(8, 8, W - 16, h - 16, GOLD, 12))
     b.append(f'<text x="24" y="30" font-size="11" fill="{DIM}">one-piece / README.md</text>')
     b.append(f'<text x="{W - 24}" y="30" font-size="11" fill="{GOLD}" text-anchor="end">bounty: ∞ commits</text>')
-    save("header.svg", svg(W, h, "".join(b), defs))
+    save("header-v2.svg", svg(W, h, "".join(b), defs))
 
 
 # ----------------------------------------------------------------- blurb + headings
