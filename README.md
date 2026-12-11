@@ -13,15 +13,13 @@
 <a href="https://github.com/UTRINO-UTKARSH/SentinalZero"><img src="assets/card-sentinalzero.svg" alt="SentinalZero" width="49%"/></a>
 <a href="https://github.com/UTRINO-UTKARSH/physics-revision-game-prototype"><img src="assets/card-physics.svg" alt="Physics Game" width="49%"/></a>
 <a href="https://github.com/UTRINO-UTKARSH/Basic-C-Snake-Game"><img src="assets/card-snake.svg" alt="Snake in C++" width="49%"/></a>
-<a href="https://github.com/UTRINO-UTKARSH/UIDAI_DATA_HACKATHON-2026"><img src="assets/card-uidai.svg" alt="UIDAI Data Hackathon" width="49%"/></a>
+<a href="https://github.com/J-J22/Vision"><img src="assets/card-vision.svg" alt="Vision" width="49%"/></a>
 <a href="https://github.com/UTRINO-UTKARSH/PARCHI-SIH"><img src="assets/card-parchi.svg" alt="Parchi" width="49%"/></a>
 </p>
 
 <img src="assets/h-hacks.svg" alt="hackathon log" width="100%"/>
 
 <img src="assets/hacks.svg" alt="Hackathon log: 5 hackathons played, best finish rank 7 with SentinalZero" width="100%"/>
-
-<sub>vision was a team build: <a href="https://github.com/J-J22/Vision">github.com/J-J22/Vision</a></sub>
 
 <img src="assets/h-quests.svg" alt="quest log" width="100%"/>
 

@@ -156,6 +156,10 @@ CROSS = ["....RRRRRRRR....", "....RRWWWWRR....", "....RRWWWWRR....", "RRRRRRWWWW
 CROSS_P = {"R": "#fb7185", "W": "#fff1f2"}
 TROPHY = ["YYYYYYYY", "YYYYYYYY", ".YYYYYY.", "..YYYY..", "...YY...", "...YY...", "..YYYY..", "..YYYY.."]
 
+BOT = [".......CC.......", ".......CC.......", "..TTTTTTTTTTTT..", ".TTTTTTTTTTTTTT.", ".TTEEETTTTEEETT.",
+       ".TTEEETTTTEEETT.", ".TTTTTTTTTTTTTT.", ".TTKKKKKKKKKKTT.", "..TTTTTTTTTTTT..", "...TT......TT..."]
+BOT_P = {"T": "#c084fc", "K": "#3b0764", "E": "#fde047", "C": "#e9d5ff"}
+
 MON = ["YYYYYYYYYYYYYYYY", "YKKKKKKKKKKKKKKY", "YKCCCCKKKKKKKKKY", "YKKKKKKKKKKKKKKY", "YKCCCCCCCKKKKKKY",
        "YKKKKKKKKKKKKKKY", "YKCCCCKKKKKKKKKY", "YKKKKKKKKKKKKKKY", "YYYYYYYYYYYYYYYY", "......YYYY......",
        "....YYYYYYYY...."]
@@ -461,7 +465,7 @@ if __name__ == "__main__":
     card("sentinalzero", "SentinalZero", "multi-agent early warning for", "fintech + crypto vulnerabilities", "agents, web data, hackathon", BLUE, EYE, EYE_P, 5, 1, badge="RANK #7")
     card("physics", "Physics Game", "boring stem revision turned", "into an actual game", "js, css, sih prototype", GREEN, PAD, PAD_P, 5, 2)
     card("snake", "Snake in C++", "classic snake game built to", "finally understand vectors", "c++, oop", PURP, SNAKE, SNAKE_P, 5, 3)
-    card("uidai", "UIDAI Data Hack", "aadhaar enrolment trends by", "age, district and state", "python, data analysis, hackathon", "#2dd4bf", CHART, CHART_P, 5, 4)
+    card("vision", "Vision", "ai agents take an app idea from", "discovery to deployment (team)", "ts, ai agents, 24h hackathon", "#c084fc", BOT, BOT_P, 5, 4)
     card("parchi", "Parchi", "voice-first clinical intake and", "triage for busy OPDs (sih)", "js, node, healthcare", "#fb7185", CROSS, CROSS_P, 5, 5)
     build_hacks()
     build_quests()
