@@ -181,12 +181,52 @@ FONT57 = {
     "I": ["XXXXX"] + ["..X.."] * 5 + ["XXXXX"],
     "N": ["X...X", "XX..X", "XX..X", "X.X.X", "X..XX", "X..XX", "X...X"],
     "O": [".XXX."] + ["X...X"] * 5 + [".XXX."],
+    "B": ["XXXX.", "X...X", "X...X", "XXXX.", "X...X", "X...X", "XXXX."],
+    "C": [".XXXX"] + ["X...."] * 5 + [".XXXX"],
+    "D": ["XXXX."] + ["X...X"] * 5 + ["XXXX."],
+    "E": ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "XXXXX"],
+    "F": ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "X...."],
+    "G": [".XXXX", "X....", "X....", "X.XXX", "X...X", "X...X", ".XXXX"],
+    "L": ["X...."] * 6 + ["XXXXX"],
+    "M": ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
+    "V": ["X...X"] * 5 + [".X.X.", "..X.."],
+    "Y": ["X...X", "X...X", ".X.X.", "..X..", "..X..", "..X..", "..X.."],
+    "'": ["..X..", "..X..", ".X...", ".....", ".....", ".....", "....."],
+    ",": ["....."] * 4 + ["..X..", "..X..", ".X..."],
+    "!": ["..X.."] * 5 + [".....", "..X.."],
+    ".": ["....."] * 6 + ["..X.."],
+    "-": ["....."] * 3 + ["XXXXX"] + ["....."] * 3,
+    " ": ["....."] * 7,
 }
 
 
 def letter(ch, x, y, s, color):
     g = [r.replace("X", "#") for r in FONT57[ch]]
     return px(g, {"#": color}, x, y, s)
+
+
+def ptext(text, x, y, sz, color):
+    out = []
+    for i, ch in enumerate(text.upper()):
+        out.append(letter(ch, x + i * 6 * sz, y, sz, color))
+    return "".join(out)
+
+
+def ptyped(uid, text, x, y, sz, color, begin, per=0.05, keep_cursor=False, cur_color=None):
+    """Pixel-font text with a per-character typewriter reveal. Returns (defs, body, cursor)."""
+    adv = 6 * sz
+    n = len(text)
+    vals = ";".join(str(i * adv) for i in range(n + 1))
+    dur = round(n * per, 2)
+    clip = (f'<clipPath id="{uid}"><rect x="{x}" y="{y - 2}" height="{7 * sz + 4}" width="0">'
+            f'<animate attributeName="width" values="{vals}" dur="{dur}s" begin="{begin}s" calcMode="discrete" fill="freeze"/></rect></clipPath>')
+    xs = ";".join(str(x + i * adv) for i in range(n + 1))
+    cur = (f'<rect x="{x}" y="{y}" width="{sz * 4}" height="{7 * sz}" fill="{cur_color or GOLD}">'
+           f'<animate attributeName="x" values="{xs}" dur="{dur}s" begin="{begin}s" calcMode="discrete" fill="freeze"/>'
+           f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/></rect>')
+    if not keep_cursor:
+        cur = (f'<g><animate attributeName="opacity" values="1;0" dur="0.01s" begin="{round(begin + dur, 2)}s" fill="freeze"/>{cur}</g>')
+    return clip, f'<g clip-path="url(#{uid})">{ptext(text, x, y, sz, "#ffffff" if color is None else color)}</g>', cur
 
 
 # ----------------------------------------------------------------- header
@@ -214,16 +254,13 @@ def build_header():
     # typed lines
     l1 = f'<text x="{x0}" y="152" font-size="20" font-weight="700" fill="{TXT}">Utkarsh Bhaskar</text>'
     c1, t1, k1 = typed("t1", l1, 15, x0, 152, 20, begin=1.6)
-    q = "“As long as I'm alive, I have infinite chances!”"
-    l2 = f'<text x="{x0}" y="182" font-size="15" font-style="italic" fill="{GOLD}">{esc(q)}</text>'
-    c2, t2, k2 = typed("t2", l2, len(q), x0, 182, 15, begin=3.0, per=0.04)
-    l3 = f'<text x="{x0}" y="204" font-size="12" fill="{DIM}">- monkey d. luffy</text>'
-    c3, t3, k3 = typed("t3", l3, 18, x0, 204, 12, begin=5.2, per=0.03)
-    defs += c1 + c2 + c3
-    b += [t1, t2, t3]
+    cq1, tq1, kq1 = ptyped("q1", "As long as I'm alive,", x0, 168, 2, "#ffffff", 3.0)
+    cq2, tq2, kq2 = ptyped("q2", "I have infinite chances!", x0, 190, 2, "#ffffff", 4.2)
+    cq3, tq3, kq3 = ptyped("q3", "- Monkey D. Luffy", x0, 209, 1, DIM, 6.0, per=0.05, keep_cursor=True, cur_color="#ffffff")
+    defs += c1 + cq1 + cq2 + cq3
+    b += [t1, tq1, tq2, tq3]
     b.append(f'<g><animate attributeName="opacity" values="1;0" dur="0.01s" begin="3s" fill="freeze"/>{k1}</g>')
-    b.append(f'<g><animate attributeName="opacity" values="1;0" dur="0.01s" begin="5.2s" fill="freeze"/>{k2}</g>')
-    b.append(k3)
+    b += [kq1, kq2, kq3]
     # skull flag
     flag = (f'<line x1="740" y1="50" x2="740" y2="180" stroke="#475569" stroke-width="4"/>'
             f'<line x1="705" y1="130" x2="775" y2="80" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" shape-rendering="auto"/>'
@@ -238,7 +275,7 @@ def build_header():
     b.append(wave(238, 7, 80, W, h, "#1e3a8a", 0.55, 7, -1))
     b.append(wave(246, 6, 60, W, h, "#2563eb", 0.45, 5, 1))
     b.append(f'<g><animateTransform attributeName="transform" type="translate" values="-80 0;900 0" dur="26s" repeatCount="indefinite"/>'
-             + bob(px(SHIP, SHIP_P, 0, 206, 3), 3, 1.4) + '</g>')
+             + bob(px(SHIP, SHIP_P, 0, 216, 3), 3, 1.4) + '</g>')
     b.append(wave(256, 5, 44, W, h, "#3b82f6", 0.35, 3.5, -1))
     b.append("</g>")
     b.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="6" fill="none" stroke="{LINE}"/>')
