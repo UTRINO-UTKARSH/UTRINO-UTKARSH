@@ -178,6 +178,9 @@ FONT57 = {
     "R": ["XXXX.", "X...X", "X...X", "XXXX.", "X.X..", "X..X.", "X...X"],
     "S": [".XXXX", "X....", "X....", ".XXX.", "....X", "....X", "XXXX."],
     "H": ["X...X"] * 3 + ["XXXXX"] + ["X...X"] * 3,
+    "I": ["XXXXX"] + ["..X.."] * 5 + ["XXXXX"],
+    "N": ["X...X", "XX..X", "XX..X", "X.X.X", "X..XX", "X..XX", "X...X"],
+    "O": [".XXX."] + ["X...X"] * 5 + [".XXX."],
 }
 
 
@@ -201,7 +204,7 @@ def build_header():
     b.append(bob(px(HAT, HAT_P, 44, 78, 9), 6, 2.6))
     # title
     x0 = 235
-    for i, ch in enumerate("UTKARSH"):
+    for i, ch in enumerate("UTRINO"):
         lx = x0 + i * 48
         ins = (letter(ch, lx + 4, 64 + 4, 8, "#7f1d1d") + letter(ch, lx, 64, 8, GOLD))
         b.append(f'<g opacity="0">{ins}'
@@ -209,8 +212,8 @@ def build_header():
                  f'<animateTransform attributeName="transform" type="translate" values="0 -36;0 6;0 0" keyTimes="0;0.7;1" '
                  f'dur="0.5s" begin="{0.15 * i + 0.2}s" fill="freeze"/></g>')
     # typed lines
-    l1 = f'<text x="{x0}" y="152" font-size="20" font-weight="700" fill="{TXT}">bhaskar @ jecrc, jaipur</text>'
-    c1, t1, k1 = typed("t1", l1, 22, x0, 152, 20, begin=1.6)
+    l1 = f'<text x="{x0}" y="152" font-size="20" font-weight="700" fill="{TXT}">Utkarsh Bhaskar</text>'
+    c1, t1, k1 = typed("t1", l1, 15, x0, 152, 20, begin=1.6)
     l2 = (f'<text x="{x0}" y="182" font-size="15" fill="{DIM}">captain of the '
           f'<tspan fill="{RED}" font-weight="700">blood.net</tspan> crew · future pirate king of code</text>')
     c2, t2, k2 = typed("t2", l2, 53, x0, 182, 15, begin=3.0, per=0.03)

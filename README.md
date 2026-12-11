@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="Utkarsh Bhaskar - captain of the Blood.net crew, future pirate king of code" width="100%"/>
+<img src="assets/header.svg" alt="UTRINO (Utkarsh Bhaskar) - captain of the Blood.net crew, future pirate king of code" width="100%"/>
 
 </div>
 
