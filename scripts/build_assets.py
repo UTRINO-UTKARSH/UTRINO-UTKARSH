@@ -147,6 +147,10 @@ DB = ["..OOOOOOOOOOOO..", ".OLLLLLLLLLLLLO.", ".OOOOOOOOOOOOOO.", ".OOOOOOOOOOOO
       ".OLLLLLLLLLLLLO.", ".OOOOOOOOOOOOOO.", "..OOOOOOOOOOOO.."]
 DB_P = {"O": "#fb923c", "L": "#fed7aa", "D": "#9a3412"}
 
+CHART = ["................", "..........CC....", "..........CC....", "....CC....CC....", "....CC....CC....",
+         "..CCCC....CCCC..", "..CCCC.CC.CCCC..", "..CCCC.CC.CCCC..", "..CCCC.CC.CCCC..", "WWWWWWWWWWWWWWWW"]
+CHART_P = {"C": "#2dd4bf", "W": "#475569"}
+
 MON = ["YYYYYYYYYYYYYYYY", "YKKKKKKKKKKKKKKY", "YKCCCCKKKKKKKKKY", "YKKKKKKKKKKKKKKY", "YKCCCCCCCKKKKKKY",
        "YKKKKKKKKKKKKKKY", "YKCCCCKKKKKKKKKY", "YKKKKKKKKKKKKKKY", "YYYYYYYYYYYYYYYY", "......YYYY......",
        "....YYYYYYYY...."]
@@ -421,7 +425,7 @@ if __name__ == "__main__":
     card("sentinalzero", "SentinalZero", "multi-agent early warning for", "fintech + crypto vulnerabilities", "agents, web data, hackathon", BLUE, EYE, EYE_P, 5, 1)
     card("physics", "Physics Game", "boring stem revision turned", "into an actual game", "js, css, sih prototype", GREEN, PAD, PAD_P, 5, 2)
     card("snake", "Snake in C++", "classic snake game built to", "finally understand vectors", "c++, oop", PURP, SNAKE, SNAKE_P, 5, 3)
-    card("donordb", "Donor Database", "class 12 project: donor CRUD,", "the seed that became blood.net", "python, mysql", ORNG, DB, DB_P, 5, 4)
+    card("uidai", "UIDAI Data Hack", "aadhaar enrolment trends by", "age, district and state", "python, data analysis, hackathon", "#2dd4bf", CHART, CHART_P, 5, 4)
     card("portfolio", "Portfolio", "my developer site, the", "going merry of my projects", "html, css", GOLD, MON, MON_P, 5, 5)
     build_quests()
     build_inventory()
